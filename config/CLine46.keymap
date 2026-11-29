@@ -160,7 +160,6 @@
                        <&kp LC(V)>;
         };
 
-
         // ( / ()＋左移動 / )
         td_parentheses: td_parentheses {
             compatible = "zmk,behavior-tap-dance";
@@ -189,6 +188,53 @@
             display-name = "TD Home End";
             bindings = <&td_no_hold 0 LC(HOME)>,
                        <&kp LC(END)>;
+        };
+    
+        // 上矢印・上方向テキスト選択
+        td_up: tap_dance_up {
+        compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp UP>, <&kp LS(UP)>;
+        };
+
+        // 下矢印・下方向テキスト選択
+        td_down: tap_dance_down {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp DOWN>, <&kp LS(DOWN)>;
+        };
+        // 左矢印・左方向テキスト選択
+        td_left: tap_dance_left {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp LEFT>, <&kp LS(LEFT)>;
+        };
+
+        // 右矢印・右方向テキスト選択
+        td_right: tap_dance_right {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp RIGHT>, <&kp LS(RIGHT)>;
+        };
+
+        // Home・行頭までテキスト選択
+        td_home: tap_dance_home {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp HOME>, <&kp LS(HOME)>;
+        };
+
+        // End・行末までテキスト選択
+        td_end: tap_dance_end {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp END>, <&kp LS(END)>;
         };
     };
 
