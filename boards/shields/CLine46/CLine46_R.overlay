@@ -71,10 +71,10 @@
         //<&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>;     //Y軸反転
         //<&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>,      //X軸とY軸の入れ替え
         <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>;       //X軸反転
-        &zip_temp_layer {                                   //オートマウスレイヤーの選択;
+        <&zip_temp_layer {                                   //オートマウスレイヤーの選択;
             require-prior-idle-ms = <500>;
             excluded-positions = <8 9 19 20 21 31>;          // オートマウスレイヤーを維持するキー位置番号
-        };
+        }>;
 
     scroller {
         layers = <3>;
