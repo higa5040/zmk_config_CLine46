@@ -3,6 +3,7 @@
 #include <input/processors.dtsi>
 #include <input/processors/runtime-input-processor.dtsi>
 #include <behaviors/battery_history_request.dtsi>
+#include <behaviors/input_gestures_accel.dtsi>
 
 &default_transform {
     col-offset = <6>;
@@ -64,11 +65,13 @@
 // Overrides for the input listener node
 &trackball_listener {
     status = "okay";
-    input-processors =<&mouse_runtime_input_processor>,
-        //<&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>;         //Y軸反転
-        //<&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>,        //X軸とY軸の入れ替え
+    input-processors =
+        <&pointer_accel>,                                   // ポインタ加速
+        <&mouse_runtime_input_processor>,
+        //<&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>;     //Y軸反転
+        //<&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>,      //X軸とY軸の入れ替え
         <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>;       //X軸反転
-        //<&zip_temp_layer 2 1000>;                            //オートマウスレイヤーの選択;
+        //<&zip_temp_layer 2 1000>;                         //オートマウスレイヤーの選択;
 
     scroller {
         layers = <3>;
@@ -89,4 +92,14 @@
             <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,
             <&zip_scroll_scaler 1 8>;
     };
+};
+
+&pointer_accel {
+    input-type = <INPUT_EV_REL>;
+    min-factor = <800>;
+    max-factor = <3000>;
+    speed-threshold = <1200>;
+    speed-max = <6000>;
+    acceleration-exponent = <2>;
+    track-remainders;
 };
