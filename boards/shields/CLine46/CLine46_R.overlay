@@ -101,7 +101,7 @@
 
 &pointer_accel {
     input-type = <INPUT_EV_REL>;
-    min-factor = <800>;
+    min-factor = <1000>;
     max-factor = <3000>;
     speed-threshold = <1200>;
     speed-max = <6000>;
